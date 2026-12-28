@@ -182,6 +182,31 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
 .stars-big .star{ color:#3d4a42; transform:scale(.82); display:inline-block; }
 .stars-big .star.on{ color:#ffd257; text-shadow:0 0 14px rgba(255,210,87,.7); animation:starPop .45s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes starPop{ 0%{ transform:scale(.2) rotate(-35deg); opacity:0; } 100%{ transform:scale(1) rotate(0); opacity:1; } }
+
+/* ===== MONETIZATION: coins, shop, ads ===== */
+.menu-top-left{ display:flex; align-items:center; gap:8px; }
+.pill-row{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+.coins-pill{ cursor:pointer; border-color:rgba(245,192,78,.6); background:rgba(3,20,15,.74); font-family:inherit; font-weight:700; }
+.menu-buttons{ flex-wrap:wrap; justify-content:center; }
+.glass-btn[hidden]{ display:none; }
+.gold-btn.sm{ padding:8px 12px; font-size:13px; border-radius:10px; box-shadow:0 3px 0 #7c5208; }
+.gold-btn:disabled{ opacity:.45; cursor:not-allowed; }
+.ov-coins{ font-size:15px; color:#ffe483; font-weight:700; }
+.shop-card{ max-height:90vh; }
+.shop-list{ display:flex; flex-direction:column; gap:7px; text-align:left; max-height:52vh; overflow-y:auto; padding:2px; }
+.shop-sec{ font-size:10.5px; letter-spacing:.2em; color:#9fd9c0; font-weight:700; margin-top:6px; }
+.shop-row{ display:flex; align-items:center; gap:10px; background:rgba(3,18,14,.55); border:1px solid rgba(245,192,78,.25); border-radius:12px; padding:8px 10px; }
+.shop-row .sr-icon{ font-size:18px; flex:none; }
+.shop-row .sr-info{ flex:1; min-width:0; }
+.sr-name{ font-weight:700; font-size:14px; color:#ffe9a8; line-height:1.2; }
+.sr-desc{ font-size:11px; color:#b9d3c2; font-family:'Inter',sans-serif; }
+.ad-box{ width:min(340px,92%); background:#0a1712; border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:22px 20px; text-align:center; display:flex; flex-direction:column; gap:12px; align-items:stretch; }
+.ad-label{ font-size:10px; letter-spacing:.22em; color:#9ab8a5; font-weight:700; }
+.ad-art{ font-size:56px; line-height:1; color:#5eead4; }
+.ad-desc{ font-family:'Inter',sans-serif; font-size:12px; color:#9ab8a5; line-height:1.5; }
+.ad-progress{ height:8px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+.ad-progress-fill{ height:100%; width:0%; background:linear-gradient(90deg,#5eead4,#f5c04e); transition:width .12s linear; }
+.menu-toast{ bottom:18px; }
 </style>
 </head>
 <body>
@@ -301,7 +326,10 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     <div class="petals" id="petals"></div>
     <div class="menu-ui">
       <div class="menu-top">
-        <div class="pill-badge">★ <span id="menuStars">0</span> STARS</div>
+        <div class="menu-top-left">
+          <div class="pill-badge">★ <span id="menuStars">0</span> STARS</div>
+          <button id="coinsPill" class="pill-badge coins-pill" type="button" aria-label="Open shop">🪙 <span id="menuCoins">0</span></button>
+        </div>
         <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound">🔊</button>
       </div>
       <div class="menu-center">
@@ -337,10 +365,13 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
         <div class="menu-buttons">
           <button id="levelsBtn" class="glass-btn" type="button"><span class="gb-icon">▦</span>Levels</button>
           <button id="howtoBtn" class="glass-btn" type="button"><span class="gb-icon">?</span>How to Play</button>
+          <button id="shopBtn" class="glass-btn" type="button"><span class="gb-icon">🛍</span>Shop</button>
+          <button id="giftBtn" class="glass-btn" type="button" hidden><span class="gb-icon">🎁</span>Daily gift</button>
         </div>
       </div>
       <div class="menu-footer">MATCH PAIRS · BEAT THE CLOCK · CHASE COMBOS</div>
     </div>
+    <div id="menuToast" class="toast menu-toast"></div>
     <button id="enableSound" class="enable-sound" type="button">🔊 Enable sound</button>
   </section>
 
@@ -372,7 +403,9 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
           <li><b>Shuffle</b> — rearranges the remaining tiles (always still solvable).</li>
           <li><b>Undo</b> — puts back your last match.</li>
         </ul>
-        <p>Each booster has a limited number of uses per level. If no moves remain, a free Shuffle is granted automatically. Flowers match any other flower. Sound effects and background music can each be switched on or off from the buttons at the top-left of the game screen. Progress and best scores are saved in your browser.</p>
+        <p>Each booster has a limited number of uses per level. If a booster runs out you can watch a short ad or buy one with coins. If no moves remain, a free Shuffle is granted automatically. Flowers match any other flower. Sound effects and background music can each be switched on or off from the buttons at the top-left of the game screen. Progress and best scores are saved in your browser.</p>
+        <h3>Coins &amp; ads</h3>
+        <p>Finishing a level earns coins (more for more stars) and a daily gift gives 50 coins. Coins buy extra boosters in the Shop. Optional ads give extras: a booster when you are out, +20 seconds when time runs out, or double coins after a win. The Shop also has Remove ads and coin packs. Coins and progress are saved on this device.</p>
         <h3>Keyboard</h3>
         <table class="keys">
           <tr><td>Arrow keys</td><td>Move cursor</td></tr>
@@ -425,6 +458,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
       <div class="stars-big" id="winStars"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
       <div class="ov-score">Score <b id="winScore">0</b></div>
       <div class="ov-line" id="winLine"></div>
+      <div class="ov-coins">🪙 +<span id="winCoins">0</span> coins</div>
+      <button id="winDoubleBtn" class="gold-btn alt" type="button">🎬 Double coins (watch ad)</button>
       <button id="replayBtn" class="gold-btn" type="button">Replay level</button>
       <button id="nextBtn" class="gold-btn alt" type="button">Next level</button>
       <button id="winMenuBtn" class="glass-btn" type="button">Main menu</button>
@@ -435,8 +470,36 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
       <div class="ov-kicker">TIME'S UP</div>
       <h2>Out of time</h2>
       <p id="loseMsg">0 tiles left on the board in Level 1. The mountain is patient — are you?</p>
+      <button id="loseContinueBtn" class="gold-btn alt" type="button">🎬 Continue +20s (watch ad)</button>
       <button id="retryBtn" class="gold-btn" type="button">Try again</button>
       <button id="loseMenuBtn" class="glass-btn" type="button">Main menu</button>
+    </div>
+  </div>
+  <div id="ov-booster" class="overlay">
+    <div class="ov-card">
+      <div class="ov-kicker">BOOSTER</div>
+      <h2 id="boosterTitle">Out of Hints</h2>
+      <p id="boosterText">Get one more hint to keep going.</p>
+      <button id="boosterAdBtn" class="gold-btn" type="button">🎬 Watch ad — +1</button>
+      <button id="boosterCoinBtn" class="gold-btn alt" type="button">🪙 Buy 1 — 50 coins</button>
+      <button id="boosterCancelBtn" class="glass-btn" type="button">Cancel</button>
+    </div>
+  </div>
+  <div id="ov-shop" class="overlay">
+    <div class="ov-card shop-card">
+      <div class="ov-kicker">SHOP</div>
+      <h2>🪙 <span id="shopCoins">0</span> COINS</h2>
+      <div class="shop-list" id="shopList"></div>
+      <button id="shopCloseBtn" class="glass-btn" type="button">Close</button>
+    </div>
+  </div>
+  <div id="ov-ad" class="overlay">
+    <div class="ad-box">
+      <div class="ad-label" id="adLabel">ADVERTISEMENT</div>
+      <div class="ad-art" aria-hidden="true">▶</div>
+      <div class="ad-desc">Demo ad — in the Android app this is a real AdMob ad.</div>
+      <div class="ad-progress"><div class="ad-progress-fill" id="adProgress"></div></div>
+      <button id="adCloseBtn" class="gold-btn" type="button" disabled>Close in 4…</button>
     </div>
   </div>
 
@@ -597,7 +660,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
 
   /* ---------- persistence ---------- */
   const SAVE_KEY = 'tileValleySave_v1';
-  const save = { stars: {}, best: {}, bestTotal: 0, sound: true, music: true };
+  const save = { stars: {}, best: {}, bestTotal: 0, sound: true, music: true, coins: 100, extras: { hint: 0, shuffle: 0, undo: 0 }, removeAds: false, lastDaily: '', wins: 0 };
+  let hadSave = false;
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
@@ -606,10 +670,17 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
         Object.assign(save, p);
         save.stars = save.stars || {};
         save.best = save.best || {};
+        hadSave = true;
       }
     }
   } catch (e) {}
   if (typeof save.music !== 'boolean') save.music = true;
+  if (typeof save.coins !== 'number' || isNaN(save.coins)) save.coins = hadSave ? 0 : 100;
+  if (!save.extras || typeof save.extras !== 'object') save.extras = { hint: 0, shuffle: 0, undo: 0 };
+  ['hint', 'shuffle', 'undo'].forEach(function (k) { save.extras[k] = Number(save.extras[k]) || 0; });
+  if (typeof save.removeAds !== 'boolean') save.removeAds = false;
+  if (typeof save.lastDaily !== 'string') save.lastDaily = '';
+  if (typeof save.wins !== 'number') save.wins = 0;
 
   function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
   function computeBestTotal() {
@@ -625,6 +696,212 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
   function nextLevelIdx() {
     for (let i = 0; i < 8; i++) if (!((save.stars[i] || 0) > 0)) return i;
     return 8;
+  }
+
+  /* ---------- coins, shop & ads (monetization) ---------- */
+  const BOOSTER_SINGLE_COST = 50;
+  const BOOSTER_SHOP = [
+    { type: 'hint', icon: '💡', name: 'Hints ×3', desc: 'Highlights an available pair', cost: 120 },
+    { type: 'shuffle', icon: '🔀', name: 'Shuffles ×3', desc: 'Rearranges the remaining tiles', cost: 120 },
+    { type: 'undo', icon: '↩', name: 'Undos ×3', desc: 'Takes back your last match', cost: 120 }
+  ];
+  const COIN_PACKS = [
+    { id: 'coins_500', coins: 500, price: '$0.99' },
+    { id: 'coins_2000', coins: 2000, price: '$2.99' },
+    { id: 'coins_6000', coins: 6000, price: '$4.99' }
+  ];
+  const REMOVE_ADS_PRICE = '$2.99';
+  const BOOSTER_LABEL = {
+    hint: { name: 'Hints', one: 'hint' },
+    shuffle: { name: 'Shuffles', one: 'shuffle' },
+    undo: { name: 'Undos', one: 'undo' }
+  };
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dailyAvailable() { return save.lastDaily !== todayStr(); }
+  function updateCoinDisplays() {
+    const a = $('#menuCoins'); if (a) a.textContent = save.coins || 0;
+    const b = $('#shopCoins'); if (b) b.textContent = save.coins || 0;
+  }
+  let menuToastTimer = null;
+  function menuToast(msg) {
+    const el = $('#menuToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(menuToastTimer);
+    menuToastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function grantProduct(id) {
+    if (id === 'remove_ads') {
+      if (!save.removeAds) { save.removeAds = true; persist(); renderShop(); renderMenu(); sfx('win'); menuToast('Ads removed'); }
+    } else {
+      const pack = COIN_PACKS.find(function (x) { return x.id === id; });
+      if (pack) { save.coins = (save.coins || 0) + pack.coins; persist(); renderShop(); renderMenu(); sfx('combo', 3); menuToast('+' + pack.coins + ' coins'); }
+    }
+  }
+  function purchaseProduct(id) {
+    if (window.AndroidAds && window.AndroidAds.buy) {
+      menuToast('Opening Google Play…');
+      try { window.AndroidAds.buy(id); } catch (e) {}
+      return;
+    }
+    grantProduct(id); /* browser demo: grant immediately */
+  }
+  function renderShop() {
+    const box = $('#shopList');
+    if (!box) return;
+    updateCoinDisplays();
+    const cur = save.coins || 0;
+    let html = '<div class="shop-sec">BOOSTERS</div>';
+    BOOSTER_SHOP.forEach(function (b, i) {
+      html += '<div class="shop-row"><span class="sr-icon">' + b.icon + '</span>' +
+        '<div class="sr-info"><div class="sr-name">' + b.name + '</div><div class="sr-desc">' + b.desc + '</div></div>' +
+        '<button class="gold-btn sm" type="button" data-shop-booster="' + i + '"' + (cur >= b.cost ? '' : ' disabled') + '>🪙 ' + b.cost + '</button></div>';
+    });
+    html += '<div class="shop-sec">ADS</div>';
+    if (save.removeAds) {
+      html += '<div class="shop-row"><span class="sr-icon">✅</span><div class="sr-info"><div class="sr-name">Ads removed</div><div class="sr-desc">No full-screen ads between levels</div></div></div>';
+    } else {
+      html += '<div class="shop-row"><span class="sr-icon">🚫</span><div class="sr-info"><div class="sr-name">Remove ads</div><div class="sr-desc">No full-screen ads between levels</div></div>' +
+        '<button class="gold-btn sm" type="button" id="shopRemoveAdsBtn">' + REMOVE_ADS_PRICE + '</button></div>';
+    }
+    html += '<div class="shop-sec">COINS</div>';
+    COIN_PACKS.forEach(function (p, i) {
+      html += '<div class="shop-row"><span class="sr-icon">🪙</span><div class="sr-info"><div class="sr-name">' + p.coins + ' coins</div><div class="sr-desc">Coin pack</div></div>' +
+        '<button class="gold-btn sm" type="button" data-shop-coins="' + i + '">' + p.price + '</button></div>';
+    });
+    box.innerHTML = html;
+    $$('[data-shop-booster]', box).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const item = BOOSTER_SHOP[Number(btn.dataset.shopBooster)];
+        if ((save.coins || 0) < item.cost) { menuToast('Not enough coins'); return; }
+        save.coins -= item.cost;
+        save.extras[item.type] = (save.extras[item.type] || 0) + 3;
+        persist(); renderShop(); renderMenu(); sfx('combo', 2); menuToast('Added ' + item.name);
+      });
+    });
+    const rab = $('#shopRemoveAdsBtn');
+    if (rab) rab.addEventListener('click', function () { purchaseProduct('remove_ads'); });
+    $$('[data-shop-coins]', box).forEach(function (btn) {
+      btn.addEventListener('click', function () { purchaseProduct(COIN_PACKS[Number(btn.dataset.shopCoins)].id); });
+    });
+  }
+  function openShop() {
+    renderShop();
+    showOverlay('shop');
+    sfx('click');
+  }
+
+  /* ---------- ads: native bridge (Android AdMob) or in-page mock ---------- */
+  const AdState = { rewardedCb: null, interCb: null };
+  let mockAdTimer = null;
+  function runMockAd(kind, cb) {
+    const ov = $('#ov-ad'), btn = $('#adCloseBtn'), fill = $('#adProgress');
+    const dur = 4;
+    $('#adLabel').textContent = kind === 'rewarded' ? 'REWARDED AD' : 'ADVERTISEMENT';
+    btn.disabled = true;
+    btn.textContent = (kind === 'rewarded' ? 'Reward in ' : 'Close in ') + dur + '…';
+    fill.style.width = '0%';
+    ov.classList.add('active');
+    let left = dur * 10;
+    clearInterval(mockAdTimer);
+    mockAdTimer = setInterval(function () {
+      left -= 1;
+      fill.style.width = Math.min(100, Math.round((1 - left / (dur * 10)) * 100)) + '%';
+      if (left <= 0) {
+        clearInterval(mockAdTimer);
+        btn.disabled = false;
+        btn.textContent = kind === 'rewarded' ? 'Claim reward' : 'Close';
+      } else {
+        btn.textContent = (kind === 'rewarded' ? 'Reward in ' : 'Close in ') + Math.ceil(left / 10) + '…';
+      }
+    }, 100);
+    btn.onclick = function () {
+      if (btn.disabled) return;
+      clearInterval(mockAdTimer);
+      ov.classList.remove('active');
+      sfx('click');
+      if (cb) cb(true);
+    };
+  }
+  const Ads = {
+    native: function () { return !!(window.AndroidAds && window.AndroidAds.showRewarded); },
+    rewarded: function (cb) {
+      if (this.native()) { AdState.rewardedCb = cb; try { window.AndroidAds.showRewarded(); } catch (e) { if (cb) cb(false); } return; }
+      runMockAd('rewarded', cb);
+    },
+    interstitial: function (cb) {
+      if (this.native()) { AdState.interCb = cb; try { window.AndroidAds.showInterstitial(); } catch (e) { if (cb) cb(); } return; }
+      runMockAd('interstitial', function () { if (cb) cb(); });
+    }
+  };
+  window.__adResult = function (type, ok) {
+    if (type === 'reward') { const cb = AdState.rewardedCb; AdState.rewardedCb = null; if (cb) cb(!!ok); }
+    else if (type === 'interstitial') { const cb = AdState.interCb; AdState.interCb = null; if (cb) cb(); }
+  };
+  window.__purchaseResult = function (id, ok) {
+    if (!ok) { menuToast('Purchase cancelled'); return; }
+    grantProduct(id);
+  };
+  function withInterstitial(fn) {
+    if (!save.removeAds && (save.wins || 0) > 0 && (save.wins % 2) === 0) {
+      Ads.interstitial(fn);
+    } else { fn(); }
+  }
+  let boosterDialogType = null;
+  function openBoosterDialog(type) {
+    boosterDialogType = type;
+    const L = BOOSTER_LABEL[type];
+    $('#boosterTitle').textContent = 'Out of ' + L.name;
+    $('#boosterText').textContent = 'Get one more ' + L.one + ' to keep going.';
+    $('#boosterCoinBtn').textContent = '🪙 Buy 1 — ' + BOOSTER_SINGLE_COST + ' coins';
+    $('#boosterCoinBtn').disabled = (save.coins || 0) < BOOSTER_SINGLE_COST;
+    G.paused = true;
+    showOverlay('booster');
+    sfx('click');
+  }
+  function closeBoosterDialog() {
+    hideOverlay('booster');
+    if (G.running && !G.ended) { G.paused = false; lastTick = performance.now(); }
+  }
+  function requestBooster(type) {
+    if (!G.running || G.paused || G.ended) return;
+    if (G.boosters[type] > 0) { runBooster(type); return; }
+    if ((save.extras[type] || 0) > 0) {
+      save.extras[type] -= 1; persist();
+      G.boosters[type] += 1; updateBoosters();
+      runBooster(type);
+      return;
+    }
+    openBoosterDialog(type);
+  }
+  function runBooster(type) {
+    if (type === 'hint') doHint();
+    else if (type === 'shuffle') doShuffleAction();
+    else if (type === 'undo') doUndo();
+  }
+  function onBoosterAdClick() {
+    const type = boosterDialogType;
+    hideOverlay('booster');
+    Ads.rewarded(function (ok) {
+      if (G.running && !G.ended) { G.paused = false; lastTick = performance.now(); }
+      if (!ok || !type || !G.running || G.ended) { toast('Ad not completed — no booster'); return; }
+      G.boosters[type] += 1; updateBoosters();
+      runBooster(type);
+    });
+  }
+  function onBoosterCoinClick() {
+    const type = boosterDialogType;
+    if (!type) return;
+    if ((save.coins || 0) < BOOSTER_SINGLE_COST) { toast('Not enough coins'); return; }
+    save.coins -= BOOSTER_SINGLE_COST;
+    persist(); updateCoinDisplays();
+    closeBoosterDialog();
+    G.boosters[type] += 1; updateBoosters();
+    runBooster(type);
   }
 
   /* ---------- audio ---------- */
@@ -946,7 +1223,7 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
   /* ---------- overlays / screens ---------- */
   function showOverlay(name) { const el = document.getElementById('ov-' + name); if (el) el.classList.add('active'); }
   function hideOverlay(name) { const el = document.getElementById('ov-' + name); if (el) el.classList.remove('active'); }
-  function hideAllOverlays() { ['pause', 'win', 'lose'].forEach(hideOverlay); }
+  function hideAllOverlays() { ['pause', 'win', 'lose', 'booster', 'shop', 'ad'].forEach(hideOverlay); if (mockAdTimer) clearInterval(mockAdTimer); }
   function currentScreen() { return current; }
 
   function showScreen(name) {
@@ -967,6 +1244,9 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     const idx = nextLevelIdx();
     $('#playSub').textContent = idx === 8 ? ('ENDLESS · ' + LEVELS[8].name) : ('LEVEL ' + (idx + 1) + ' · ' + LEVELS[idx].name);
     $('#soundBtn').textContent = save.sound ? '🔊' : '🔇';
+    updateCoinDisplays();
+    const gb = $('#giftBtn');
+    if (gb) gb.hidden = !dailyAvailable();
   }
 
   function renderLevels() {
@@ -1014,6 +1294,7 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     G.boosters = { hint: lvl.boosters.hint, shuffle: lvl.boosters.shuffle, undo: lvl.boosters.undo };
     G.timeLeft = lvl.time; G.timeTotal = lvl.time;
     G.endlessRound = 1;
+    G.continued = false; G.doubled = false; G.lastWinCoins = 0;
     appEl.dataset.theme = lvl.theme;
     const half = idx === 8 ? ENDLESS_TEMPLATES[0] : lvl.half;
     G.tiles = buildTiles(half, lvl.faces);
@@ -1126,9 +1407,14 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
   }
 
   /* ---------- boosters ---------- */
-  function useHint() {
-    if (!G.running || G.paused || G.ended) return;
-    if (G.boosters.hint <= 0) { toast('No hints left'); return; }
+  function useHint() { requestBooster('hint'); }
+  let hintTimers = [];
+  function clearHintHighlights() {
+    hintTimers.forEach(function (id) { clearTimeout(id); });
+    hintTimers = [];
+    G.tiles.forEach(function (t) { if (t.el) t.el.classList.remove('hint'); });
+  }
+  function doHint() {
     const active = G.tiles.filter(function (t) { return !t.removed; });
     freeInfo(active);
     const free = active.filter(function (t) { return t.free; });
@@ -1145,25 +1431,22 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
       return;
     }
     G.boosters.hint -= 1; updateBoosters();
-    pair.forEach(function (t) {
-      t.el.classList.add('hint');
-      setTimeout(function () { if (t.el) t.el.classList.remove('hint'); }, 2400);
-    });
+    clearHintHighlights();
+    pair.forEach(function (t) { t.el.classList.add('hint'); });
+    hintTimers.push(setTimeout(function () { clearHintHighlights(); }, 2400));
     sfx('click');
   }
 
-  function useShuffle() {
-    if (!G.running || G.paused || G.ended) return;
-    if (G.boosters.shuffle <= 0) { toast('No shuffles left'); return; }
+  function useShuffle() { requestBooster('shuffle'); }
+  function doShuffleAction() {
     G.boosters.shuffle -= 1; updateBoosters();
     doShuffle();
     toast('Shuffled!');
     sfx('shuffle');
   }
 
-  function useUndo() {
-    if (!G.running || G.paused || G.ended) return;
-    if (G.boosters.undo <= 0) { toast('No undos left'); return; }
+  function useUndo() { requestBooster('undo'); }
+  function doUndo() {
     if (!G.history.length) { toast('Nothing to undo'); return; }
     G.boosters.undo -= 1; updateBoosters();
     const h = G.history.pop();
@@ -1222,6 +1505,10 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     save.stars[G.levelIdx] = Math.max(save.stars[G.levelIdx] || 0, stars);
     save.best[G.levelIdx] = Math.max(save.best[G.levelIdx] || 0, G.score);
     save.bestTotal = computeBestTotal();
+    G.lastWinCoins = stars * 20;
+    G.doubled = false;
+    save.coins = (save.coins || 0) + G.lastWinCoins;
+    save.wins = (save.wins || 0) + 1;
     persist();
     $('#winTitle').textContent = 'Level ' + (G.levelIdx + 1) + ' cleared!';
     const starsEl = $('#winStars');
@@ -1235,6 +1522,11 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     }
     $('#winScore').textContent = G.score;
     $('#winLine').textContent = 'Time bonus +' + bonus + (save.best[G.levelIdx] === G.score && G.score > 0 ? ' · New best!' : '');
+    $('#winCoins').textContent = G.lastWinCoins;
+    const dblBtn = $('#winDoubleBtn');
+    dblBtn.style.display = '';
+    dblBtn.disabled = false;
+    dblBtn.textContent = '🎬 Double coins (watch ad)';
     const nextBtn = $('#nextBtn');
     const hasNext = G.levelIdx < 8;
     nextBtn.style.display = hasNext ? '' : 'none';
@@ -1246,6 +1538,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
   function onEndlessClear() {
     G.score += 120 * G.endlessRound;
     G.endlessRound += 1;
+    save.coins = (save.coins || 0) + 20;
+    persist(); updateCoinDisplays();
     G.timeLeft = Math.min(120, G.timeLeft + 18);
     G.combo = 0; G.lastMatchAt = 0;
     G.history = []; G.selected = null; G.cursorId = null;
@@ -1255,7 +1549,7 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     layoutBoard();
     refreshBoard();
     updateHud();
-    toast('Board cleared! +18s');
+    toast('Board cleared! +18s · +20 coins');
     sfx('combo', 5);
     save.best[8] = Math.max(save.best[8] || 0, G.score);
     save.bestTotal = computeBestTotal();
@@ -1276,6 +1570,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     } else {
       $('#loseMsg').textContent = left + ' tiles left on the board in Level ' + (G.levelIdx + 1) + '. The mountain is patient — are you?';
     }
+    const contBtn = $('#loseContinueBtn');
+    if (contBtn) contBtn.style.display = G.continued ? 'none' : '';
     updateHud();
     showOverlay('lose');
   }
@@ -1329,6 +1625,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
 
   document.addEventListener('keydown', function (e) {
     if (currentScreen() !== 'game') return;
+    const ovB = document.getElementById('ov-booster');
+    if (ovB && ovB.classList.contains('active')) return;
     if (G.paused) {
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { e.preventDefault(); resumeGame(); }
       return;
@@ -1425,12 +1723,55 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
     $('#shuffleBtn').addEventListener('click', useShuffle);
     $('#undoBtn').addEventListener('click', useUndo);
 
-    $('#replayBtn').addEventListener('click', function () { hideOverlay('win'); startLevel(G.levelIdx); });
-    $('#nextBtn').addEventListener('click', function () { hideOverlay('win'); startLevel(Math.min(8, G.levelIdx + 1)); });
-    $('#winMenuBtn').addEventListener('click', function () { hideOverlay('win'); showScreen('menu'); });
+    $('#replayBtn').addEventListener('click', function () { hideOverlay('win'); withInterstitial(function () { startLevel(G.levelIdx); }); });
+    $('#nextBtn').addEventListener('click', function () { hideOverlay('win'); withInterstitial(function () { startLevel(Math.min(8, G.levelIdx + 1)); }); });
+    $('#winMenuBtn').addEventListener('click', function () { hideOverlay('win'); withInterstitial(function () { showScreen('menu'); }); });
+    $('#winDoubleBtn').addEventListener('click', function () {
+      if (G.doubled || G.lastWinCoins <= 0) return;
+      const btn = $('#winDoubleBtn');
+      btn.disabled = true;
+      Ads.rewarded(function (ok) {
+        if (!ok) { btn.disabled = false; toast('Ad not completed — no bonus'); return; }
+        if (G.doubled) return;
+        G.doubled = true;
+        save.coins = (save.coins || 0) + G.lastWinCoins;
+        persist();
+        $('#winCoins').textContent = G.lastWinCoins * 2;
+        btn.style.display = 'none';
+        toast('+' + G.lastWinCoins + ' bonus coins');
+      });
+    });
 
     $('#retryBtn').addEventListener('click', function () { hideOverlay('lose'); startLevel(G.levelIdx); });
     $('#loseMenuBtn').addEventListener('click', function () { hideOverlay('lose'); showScreen('menu'); });
+    $('#loseContinueBtn').addEventListener('click', function () {
+      if (G.continued) return;
+      Ads.rewarded(function (ok) {
+        if (!ok || G.continued) { if (!ok) toast('Ad not completed — no time added'); return; }
+        G.continued = true;
+        hideOverlay('lose');
+        G.ended = false; G.running = true;
+        G.timeLeft = 20;
+        lastTick = performance.now();
+        clearInterval(G.timerId);
+        G.timerId = setInterval(tick, 200);
+        updateTimerUI(); updateHud();
+        toast('+20s — keep going!');
+      });
+    });
+
+    $('#shopBtn').addEventListener('click', openShop);
+    $('#coinsPill').addEventListener('click', openShop);
+    $('#shopCloseBtn').addEventListener('click', function () { sfx('click'); hideOverlay('shop'); });
+    $('#giftBtn').addEventListener('click', function () {
+      if (!dailyAvailable()) { menuToast('Come back tomorrow for your next gift'); return; }
+      save.lastDaily = todayStr();
+      save.coins = (save.coins || 0) + 50;
+      persist(); renderMenu(); sfx('combo', 3); menuToast('🎁 Daily gift: +50 coins');
+    });
+    $('#boosterAdBtn').addEventListener('click', onBoosterAdClick);
+    $('#boosterCoinBtn').addEventListener('click', onBoosterCoinClick);
+    $('#boosterCancelBtn').addEventListener('click', function () { closeBoosterDialog(); sfx('click'); });
 
     document.addEventListener('pointerdown', function onFirst() {
       ensureAudio();
