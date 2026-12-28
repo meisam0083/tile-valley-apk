@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">\n\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Advertising ID permission, required for AdMob on Android 13+ -->
+    <!-- Advertising ID permission for advertising SDKs on Android 13+ -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
