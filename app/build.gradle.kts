@@ -14,13 +14,13 @@ if (keystorePropsFile.exists()) {
 }
 
 android {
-    namespace = "com.tilevalley.game"
+    namespace = "com.tilevalley.meisam"
     compileSdk = 35
     buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "com.tilevalley.game"
-        minSdk = 23
+        applicationId = "com.tilevalley.meisam"
+        minSdk = 24
         targetSdk = 34
         versionCode = 3
         versionName = "1.2"
@@ -54,6 +54,6 @@ android {
 }
 
 dependencies {
-    implementation("com.google.android.gms:play-services-ads:23.6.0")
+    implementation("com.appodeal.ads.sdk:core:4.4.0")
     implementation("com.android.billingclient:billing:7.1.1")
 }
