@@ -149,6 +149,14 @@ public class MainActivity extends Activity {
     private void initAds() {
         final int adTypes = Appodeal.INTERSTITIAL | Appodeal.REWARDED_VIDEO;
 
+        /* Appodeal test ads: 100% fill so the rewarded/interstitial flow can be verified.
+           Set TEST_ADS to false for the production release. */
+        final boolean TEST_ADS = true;
+        if (TEST_ADS) {
+            Appodeal.setTesting(true);
+            Appodeal.setLogLevel(com.appodeal.ads.utils.Log.LogLevel.verbose);
+        }
+
         Appodeal.setRewardedVideoCallbacks(new RewardedVideoCallbacks() {
             @Override public void onRewardedVideoLoaded(boolean isPrecache) { }
             @Override public void onRewardedVideoFailedToLoad() {
