@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
@@ -14,6 +15,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 import com.android.billingclient.api.AcknowledgePurchaseParams;
 import com.android.billingclient.api.BillingClient;
@@ -158,8 +160,11 @@ public class MainActivity extends Activity {
         }
 
         Appodeal.setRewardedVideoCallbacks(new RewardedVideoCallbacks() {
-            @Override public void onRewardedVideoLoaded(boolean isPrecache) { }
+            @Override public void onRewardedVideoLoaded(boolean isPrecache) {
+                debugToast("Ad debug: rewarded loaded (precache=" + isPrecache + ")");
+            }
             @Override public void onRewardedVideoFailedToLoad() {
+                debugToast("Ad debug: rewarded failed to load");
                 if (rewardedRequestPending) {
                     rewardedRequestPending = false;
                     notifyAd("reward", false);
@@ -167,6 +172,7 @@ public class MainActivity extends Activity {
             }
             @Override public void onRewardedVideoShown() { }
             @Override public void onRewardedVideoShowFailed() {
+                debugToast("Ad debug: rewarded show failed");
                 rewardedRequestPending = false;
                 notifyAd("reward", false);
             }
@@ -207,13 +213,27 @@ public class MainActivity extends Activity {
         Appodeal.initialize(this, APPODEAL_APP_KEY, adTypes, new ApdInitializationCallback() {
             @Override
             public void onInitializationFinished(List<ApdInitializationError> errors) {
-                // Appodeal automatically caches the enabled formats after initialization.
+                String detail = (errors == null || errors.isEmpty())
+                        ? "OK"
+                        : (errors.size() + " errors: " + errors.get(0));
+                debugToast("Ad debug: init " + detail);
+            }
+        });
+    }
+
+    /* TEMPORARY diagnostics: shows Appodeal init / load results on screen. */
+    private void debugToast(final String msg) {
+        Log.d("TVAds", msg);
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try { Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show(); } catch (Exception ignored) { }
             }
         });
     }
 
     private void showRewardedAd() {
         if (!Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+            debugToast("Ad debug: rewarded not loaded yet");
             notifyAd("reward", false);
             return;
         }
