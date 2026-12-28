@@ -59,7 +59,8 @@ android {
 dependencies {
     implementation("com.appodeal.ads.sdk:core:4.4.0")
 
-    // Appodeal mediation demand adapters (AdMob intentionally omitted).
+    // Appodeal mediation demand adapters
+    implementation("com.appodeal.ads.sdk.adapters:admob:25.2.0.0")
     implementation("com.appodeal.ads.sdk.adapters:amazon:12.0.0.0")
     implementation("com.appodeal.ads.sdk.adapters:applovin:13.6.3.0")
     implementation("com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0")
