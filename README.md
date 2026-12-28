@@ -2,6 +2,8 @@
 
 اپ اندروید بازی «Tile Valley · Mahjong Match Puzzle» که همان بازی HTML را داخل یک WebView آفلاین اجرا می‌کند. بدون اینترنت و بدون هیچ مجوز (permission) کار می‌کند و رکوردها در حافظهٔ خود گوشی ذخیره می‌شود.
 
+فایل نصبی آماده (APK) در بخش [Releases](https://github.com/meisam0083/tile-valley-apk/releases/latest) همین ریپو هست: `Tile-Valley-1.1.apk`.
+
 ## فایل‌ها
 
 - `Tile Valley 1.1.apk` — فایل نصبی آماده (امضاشده)
