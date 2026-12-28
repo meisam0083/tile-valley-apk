@@ -25,19 +25,22 @@
 - **سکه**: هر برد ۲۰ سکه به ازای هر ستاره (۳ ستاره = ۶۰)؛ هدیهٔ روزانه ۵۰ سکه؛ نمایش سکه در منو و فروشگاه
 - **فروشگاه**: بستهٔ ۳تایی Hint / Shuffle / Undo هر کدام ۱۲۰ سکه؛ «حذف تبلیغات» ۲.۹۹ دلار؛ بسته‌های سکه ۵۰۰ / ۲۰۰۰ / ۶۰۰۰ به قیمت ۰.۹۹ / ۲.۹۹ / ۴.۹۹ دلار
 - **بوستر تمام‌شده**: پنجرهٔ انتخاب — تماشای تبلیغ (+۱) یا خرید ۱ بوستر با ۵۰ سکه؛ بوسترهای خریداری‌شده در مرحلهٔ بعد خودکار مصرف می‌شوند
-- **تبلیغ پاداش‌دار (AdMob)**: +۱ بوستر، ادامه پس از باخت با ۲۰+ ثانیه (یک بار در هر مرحله)، دوبرابر کردن سکه‌های پایان مرحله
+- **تبلیغ پاداش‌دار (Appodeal)**: +۱ بوستر، ادامه پس از باخت با ۲۰+ ثانیه (یک بار در هر مرحله)، دوبرابر کردن سکه‌های پایان مرحله
 - **تبلیغ میان‌برنامه‌ای**: بعد از برد، وقتی تعداد بردها زوج شود و «حذف تبلیغات» خریده نشده باشد — پیش از رفتن به مرحلهٔ بعد / تکرار / منو
-- **اندروید**: AdMob (با شناسه‌های تست رسمی گوگل) + Google Play Billing برای `remove_ads`, `coins_500`, `coins_2000`, `coins_6000`؛ پل جاوااسکریپت `AndroidAds`
+- **اندروید**: Appodeal SDK 4.4.0 + Google Play Billing برای `remove_ads`, `coins_500`, `coins_2000`, `coins_6000`؛ پل جاوااسکریپت `AndroidAds`
 - **نسخهٔ وب/HTML**: وقتی اپ اندروید نباشد، به‌جای تبلیغ واقعی یک «تبلیغ آزمایشی» ۴ ثانیه‌ای نشان داده می‌شود تا رفتار بازی قابل تست باشد
 
 ## کارهای سمت تو (برای درآمد واقعی)
 
-1. **AdMob** (admob.google.com): یک اپ اندروید بساز → App ID + دو واحد تبلیغاتی Rewarded و Interstitial؛ جایگزین کن در `AndroidManifest.xml` و `MainActivity.java` (`REWARDED_AD_UNIT`, `INTERSTITIAL_AD_UNIT`). الان شناسه‌ها تستی هستند.
+1. **Appodeal**: یک برنامه Android بساز و Package Name را دقیقاً `com.tilevalley.meisam` قرار بده. App Key باید متعلق به همین Package Name باشد. فرمت‌های Rewarded Video و Interstitial را فعال کن. وابستگی‌های شبکه‌های تبلیغاتی انتخاب‌شده در `app/build.gradle.kts` قرار گرفته‌اند؛ شبکه‌های متناظر را در داشبورد Appodeal فعال کن. AdMob adapter در این نسخه اضافه نشده است.
 2. **Play Console → Monetize → In-app products**: محصولات `remove_ads` (غیرمصرفی)، `coins_500`, `coins_2000`, `coins_6000` (مصرفی). قیمت‌ها را با `COIN_PACKS` و `REMOVE_ADS_PRICE` در `assets/index.html` یکی کن.
-3. **Play Console → App content**: سیاست حریم خصوصی (URL) + فرم Data safety (اعلام Advertising ID و خریدها).
-4. برای نسخهٔ وب/PWA: تبلیغ واقعی وب به حساب AdSense/AdMob وب نیاز دارد؛ در نسخهٔ فعلی تبلیغ آزمایشی است.
+3. **Play Console → App content**: سیاست حریم خصوصی (URL) + فرم Data safety را مطابق Appodeal و شبکه‌هایی که فعال می‌کنی تکمیل کن؛ Advertising ID و خریدهای درون‌برنامه‌ای را بررسی کن.
+4. در Appodeal ابتدا Test Mode را برای تست Rewarded و Interstitial روشن کن؛ بعد از اطمینان از عملکرد، Test Mode را خاموش کن تا درخواست تبلیغ واقعی ارسال شود. برای نسخهٔ وب/PWA همچنان تبلیغ آزمایشی است.
 
 ## منابع
+- Appodeal Android SDK: https://docs.appodeal.com/android/get-started
+- Appodeal Rewarded Video: https://docs.appodeal.com/android/ad-types/rewarded-video
+- Appodeal Interstitial: https://docs.appodeal.com/android/ad-types/interstitial
 - Vita Mahjong — App Store (فهرست خرید درون‌برنامه‌ای): https://apps.apple.com/ca/app/vita-mahjong/id6468921495
 - Vita Mahjong review 2026 (قیمت‌ها و اشتراک‌ها): https://iosapplists.com/vita-mahjong-review-2026/
 - Vita Mahjong — AppBrain (نصب و امتیاز): https://www.appbrain.com/app/vita-mahjong/com.vitastudio.mahjong
