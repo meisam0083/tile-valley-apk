@@ -39,7 +39,7 @@ import java.util.Map;
 public class MainActivity extends Activity {
 
     // Appodeal application key. Its dashboard app must use bundle ID com.tilevalley.meisam.
-    private static final String APPODEAL_APP_KEY = "34186eeba03dde67e8e9d6256725937bf7a2debcd7fc8608609";
+    private static final String APPODEAL_APP_KEY = "34186eeba03dde67e8e9d6256725937bf7a2debcd7fc8609";
 
     /* In-app product ids — create these in the same order/prices in Google Play Console
        (Monetize > Products > In-app products): remove_ads (non-consumable),
