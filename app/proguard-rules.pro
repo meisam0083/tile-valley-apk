@@ -1,1 +1,1 @@
--keep class com.tilevalley.game.MainActivity { *; }
+-keep class com.tilevalley.meisam.MainActivity { *; }
