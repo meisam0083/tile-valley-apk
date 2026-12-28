@@ -15,13 +15,13 @@ if (keystorePropsFile.exists()) {
 
 android {
     namespace = "com.tilevalley.meisam"
-    compileSdk = 35
-    buildToolsVersion = "35.0.0"
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.tilevalley.meisam"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 4
         versionName = "1.3"
     }

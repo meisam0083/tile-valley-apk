@@ -46,7 +46,8 @@ Command line:
 
 ## Release 1.3
 
-- Package: `com.tilevalley.meisam` · versionName `1.3` · versionCode `4`
+- Package: `com.tilevalley.meisam` · versionName `1.3` · versionCode `4` · compileSdk 36 · targetSdk 36 (Google Play requires API 36 for new apps and updates since Aug 31, 2026)
+- Immersive fullscreen also set through `WindowInsetsController` for Android 11+ (edge-to-edge is enforced from targetSdk 35)
 - Appodeal SDK 4.4.0 (rewarded video + interstitial), initialized in `MainActivity`
 - Fixed the manifest (broken literal `\n` characters and missing `INTERNET` / `ACCESS_NETWORK_STATE` permissions)
 - Fixed the Appodeal initialization callback imports for SDK 4.x (`com.appodeal.ads.initializing.*`)
