@@ -325,6 +325,15 @@ public class MainActivity extends Activity {
                             .setPositiveButton("OK", new DialogInterface.OnClickListener() {
                                 @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }
                             })
+                            .setNeutralButton("Test Activity", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) {
+                                    try {
+                                        Appodeal.startTestActivity(MainActivity.this);
+                                    } catch (Exception e) {
+                                        debugToast("Ad debug: test activity failed: " + e);
+                                    }
+                                }
+                            })
                             .show();
                 } catch (Exception ignored) { }
             }
