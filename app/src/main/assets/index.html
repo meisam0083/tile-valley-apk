@@ -145,7 +145,8 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
 .tile.tile-matchable{ cursor:pointer; }
 .tile.tile-matchable:hover svg{ filter:drop-shadow(0 0 6px rgba(255,228,131,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.38)); }
 .tile.tile-blocked{ cursor:default; }
-.tile.tile-blocked svg{ filter:brightness(.86) saturate(.9) drop-shadow(0 3px 3px rgba(0,0,0,.38)); }
+.tile.tile-blocked svg{ filter:brightness(.72) saturate(.82) drop-shadow(0 3px 3px rgba(0,0,0,.38)); }
+.tile.tile-covered svg{ filter:brightness(.58) saturate(.72) drop-shadow(0 3px 3px rgba(0,0,0,.38)); }
 .tile.tile-selected{ z-index:9000 !important; }
 .tile.tile-selected svg{ filter:drop-shadow(0 0 7px #ffe483) drop-shadow(0 0 16px #f5c04e) brightness(1.08); }
 .tile.tile-selected{ transform:translateY(-4px); }
@@ -995,6 +996,7 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
           }
         }
       }
+      t.covered = top;
       t.free = !top && !(left && right);
     }
   }
@@ -1157,6 +1159,7 @@ body{ font-family:'Baloo 2','Inter',system-ui,-apple-system,Segoe UI,Roboto,sans
       if (t.removed) return;
       t.el.classList.toggle('tile-matchable', !!t.free);
       t.el.classList.toggle('tile-blocked', !t.free);
+      t.el.classList.toggle('tile-covered', !!t.covered);
     });
     const cur = G.tiles.find(function (t) { return t.id === G.cursorId && !t.removed; });
     if (!cur) {
