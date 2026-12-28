@@ -245,9 +245,18 @@ public class MainActivity extends Activity {
         Appodeal.initialize(this, APPODEAL_APP_KEY, adTypes, new ApdInitializationCallback() {
             @Override
             public void onInitializationFinished(List<ApdInitializationError> errors) {
-                String detail = (errors == null || errors.isEmpty())
-                        ? "OK"
-                        : (errors.size() + " errors: " + errors.get(0));
+                StringBuilder sb = new StringBuilder();
+                if (errors == null || errors.isEmpty()) {
+                    sb.append("OK");
+                } else {
+                    sb.append(errors.size()).append(" errors:");
+                    for (ApdInitializationError e : errors) {
+                        // Short class name only: the full toString is too long
+                        // for a toast and gets truncated on screen.
+                        sb.append("\n- ").append(e.getClass().getSimpleName());
+                    }
+                }
+                String detail = sb.toString();
                 boolean initRv;
                 boolean loadedRv;
                 try {
