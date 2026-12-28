@@ -39,6 +39,19 @@ Outputs are under `app/build/outputs/`.
 
 A release signing key is not included in this public repository. Configure a private keystore locally before creating a release build for Google Play. Do not commit the keystore or its passwords to this repository.
 
+Command line:
+
+- `./gradlew assembleRelease` — signed APK (needs `keystore.properties` and `keystore/tilevalley-release.keystore` in the project root)
+- `./gradlew bundleRelease` — signed AAB
+
+## Release 1.3
+
+- Package: `com.tilevalley.meisam` · versionName `1.3` · versionCode `4`
+- Appodeal SDK 4.4.0 (rewarded video + interstitial), initialized in `MainActivity`
+- Fixed the manifest (broken literal `\n` characters and missing `INTERNET` / `ACCESS_NETWORK_STATE` permissions)
+- Fixed the Appodeal initialization callback imports for SDK 4.x (`com.appodeal.ads.initializing.*`)
+- AdMob mediation adapter removed: it needs an AdMob App ID meta-data entry in the manifest, otherwise AdMob crashes at init. Add it back (with `com.google.android.gms.ads.APPLICATION_ID` meta-data) once an AdMob app ID is available.
+
 ## Privacy and release checks
 
 - Add a privacy policy that accurately discloses Appodeal and the selected mediation partners.

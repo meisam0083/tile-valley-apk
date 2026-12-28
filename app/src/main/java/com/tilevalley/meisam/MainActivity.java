@@ -25,8 +25,8 @@ import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryPurchasesParams;
 
 import com.appodeal.ads.Appodeal;
-import com.appodeal.ads.ApdInitializationCallback;
-import com.appodeal.ads.ApdInitializationError;
+import com.appodeal.ads.initializing.ApdInitializationCallback;
+import com.appodeal.ads.initializing.ApdInitializationError;
 import com.appodeal.ads.InterstitialCallbacks;
 import com.appodeal.ads.RewardedVideoCallbacks;
 
