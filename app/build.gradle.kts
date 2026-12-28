@@ -57,9 +57,12 @@ android {
 }
 
 dependencies {
-    implementation("com.appodeal.ads.sdk:core:4.4.0")
+    implementation("com.appodeal.ads.sdk:core:4.4.1")
 
     // Appodeal mediation demand adapters
+    // Bidon is a "required" (starred) adapter: without it Appodeal test ads
+    // never load ("rewarded not loaded yet") even with setTesting(true).
+    implementation("com.appodeal.ads.sdk.adapters:bidon:0.14.0.0")
     implementation("com.appodeal.ads.sdk.adapters:applovin:13.6.3.0")
     implementation("com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0")
     implementation("com.appodeal.ads.sdk.adapters:dt_exchange:8.4.6.0")

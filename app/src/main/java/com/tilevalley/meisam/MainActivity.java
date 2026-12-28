@@ -4,8 +4,12 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -46,6 +50,10 @@ public class MainActivity extends Activity {
     // Appodeal application key. Its dashboard app must use bundle ID com.tilevalley.meisam.
     private static final String APPODEAL_APP_KEY = "34186eeba03dde67e8e9d6256725937bf7a2debcd7fc8609";
 
+    /* Appodeal test ads: 100% fill so the rewarded/interstitial flow can be verified.
+       Set to false for the production release. */
+    private static final boolean TEST_ADS_ENABLED = true;
+
     /* In-app product ids — create these in the same order/prices in Google Play Console
        (Monetize > Products > In-app products): remove_ads (non-consumable),
        coins_500, coins_2000, coins_6000 (consumable). */
@@ -58,6 +66,11 @@ public class MainActivity extends Activity {
     private boolean rewardEarned = false;
     private boolean rewardedRequestPending = false;
     private boolean interstitialRequestPending = false;
+    /* Retry the rewarded load a few times: the first load after install often
+       fails while networks activate, and autocache alone may give up. */
+    private final Handler retryHandler = new Handler(Looper.getMainLooper());
+    private int rewardedRetryCount = 0;
+    private boolean adsMenuAdded = false;
 
     /* --- billing --- */
     private BillingClient billingClient;
@@ -114,6 +127,9 @@ public class MainActivity extends Activity {
 
         initAds();
         initBilling();
+
+        // Make sure the overflow menu (Appodeal Test) is created.
+        invalidateOptionsMenu();
     }
 
     /* Immersive fullscreen on Android 11+ (required from targetSdk 35 / Android 15). */
@@ -151,20 +167,36 @@ public class MainActivity extends Activity {
     private void initAds() {
         final int adTypes = Appodeal.INTERSTITIAL | Appodeal.REWARDED_VIDEO;
 
-        /* Appodeal test ads: 100% fill so the rewarded/interstitial flow can be verified.
-           Set TEST_ADS to false for the production release. */
-        final boolean TEST_ADS = true;
-        if (TEST_ADS) {
+        if (TEST_ADS_ENABLED) {
             Appodeal.setTesting(true);
             Appodeal.setLogLevel(com.appodeal.ads.utils.Log.LogLevel.verbose);
         }
 
         Appodeal.setRewardedVideoCallbacks(new RewardedVideoCallbacks() {
             @Override public void onRewardedVideoLoaded(boolean isPrecache) {
+                rewardedRetryCount = 0;
                 debugToast("Ad debug: rewarded loaded (precache=" + isPrecache + ")");
             }
             @Override public void onRewardedVideoFailedToLoad() {
                 debugToast("Ad debug: rewarded failed to load");
+                // Retry with manual cache a few times before giving up, so a
+                // slow first fill (network activation) does not look like
+                // "never loads". Does not notify JS while retries remain.
+                if (rewardedRetryCount < 5) {
+                    rewardedRetryCount++;
+                    final int attempt = rewardedRetryCount;
+                    retryHandler.postDelayed(new Runnable() {
+                        @Override public void run() {
+                            try {
+                                Appodeal.cache(MainActivity.this, Appodeal.REWARDED_VIDEO);
+                            } catch (Exception e) {
+                                Log.w("TVAds", "rewarded retry cache failed", e);
+                            }
+                            Log.d("TVAds", "rewarded retry attempt " + attempt);
+                        }
+                    }, 3000);
+                    return;
+                }
                 if (rewardedRequestPending) {
                     rewardedRequestPending = false;
                     notifyAd("reward", false);
@@ -216,7 +248,22 @@ public class MainActivity extends Activity {
                 String detail = (errors == null || errors.isEmpty())
                         ? "OK"
                         : (errors.size() + " errors: " + errors.get(0));
-                debugToast("Ad debug: init " + detail);
+                boolean initRv;
+                boolean loadedRv;
+                try {
+                    initRv = Appodeal.isInitialized(Appodeal.REWARDED_VIDEO);
+                    loadedRv = Appodeal.isLoaded(Appodeal.REWARDED_VIDEO);
+                } catch (Exception e) {
+                    initRv = false;
+                    loadedRv = false;
+                }
+                debugToast("Ad debug: init " + detail
+                        + " | rewarded initialized=" + initRv + " loaded=" + loadedRv);
+                // Manual cache kick: harmless if autocache already loading,
+                // guarantees a load attempt even if the first one was missed.
+                try {
+                    Appodeal.cache(MainActivity.this, Appodeal.REWARDED_VIDEO);
+                } catch (Exception ignored) { }
             }
         });
     }
@@ -229,6 +276,31 @@ public class MainActivity extends Activity {
                 try { Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show(); } catch (Exception ignored) { }
             }
         });
+    }
+
+    /* Overflow-menu entry (⋮) that opens Appodeal's built-in Test Activity,
+       which shows each integrated network's test ad and integration status.
+       Diagnostics only — remove before the production release if unwanted. */
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        if (TEST_ADS_ENABLED) {
+            menu.add(0, 1, 0, "Appodeal Test");
+            adsMenuAdded = true;
+        }
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == 1) {
+            try {
+                Appodeal.startTestActivity(this);
+            } catch (Exception e) {
+                debugToast("Ad debug: test activity failed: " + e);
+            }
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void showRewardedAd() {
