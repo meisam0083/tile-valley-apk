@@ -20,6 +20,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 
 import com.android.billingclient.api.AcknowledgePurchaseParams;
 import com.android.billingclient.api.BillingClient;
@@ -251,9 +253,29 @@ public class MainActivity extends Activity {
                 } else {
                     sb.append(errors.size()).append(" errors:");
                     for (ApdInitializationError e : errors) {
-                        // Short class name only: the full toString is too long
-                        // for a toast and gets truncated on screen.
-                        sb.append("\n- ").append(e.getClass().getSimpleName());
+                        sb.append("\n\n- ").append(e.getClass().getSimpleName());
+                        // Full cause chain: this is where the real reason lives
+                        // (network error, HTTP code, timeout, GMS missing, ...).
+                        Throwable cause = e.getCause();
+                        int depth = 0;
+                        while (cause != null && depth < 6) {
+                            sb.append("\n  cause: ").append(cause.getClass().getSimpleName());
+                            String msg = cause.getMessage();
+                            if (msg != null && !msg.isEmpty()) {
+                                sb.append(": ").append(msg);
+                            }
+                            cause = cause.getCause();
+                            depth++;
+                        }
+                        String desc = null;
+                        try {
+                            java.lang.reflect.Method m = e.getClass().getMethod("getDescription");
+                            Object v = m.invoke(e);
+                            if (v != null) desc = v.toString();
+                        } catch (Exception ignored) { }
+                        if (desc != null && !desc.isEmpty()) {
+                            sb.append("\n  desc: ").append(desc);
+                        }
                     }
                 }
                 String detail = sb.toString();
@@ -266,12 +288,44 @@ public class MainActivity extends Activity {
                     initRv = false;
                     loadedRv = false;
                 }
-                debugToast("Ad debug: init " + detail
-                        + " | rewarded initialized=" + initRv + " loaded=" + loadedRv);
+                final String fullText = "init " + detail
+                        + "\n\nrewarded initialized=" + initRv + " loaded=" + loadedRv
+                        + "\nendpoint=" + safeEndpoint();
+                Log.e("TVAds", "FULL INIT RESULT:\n" + fullText);
+                debugToast("Ad debug: init done (see dialog)");
+                showDebugDialog(fullText);
                 // Manual cache kick: harmless if autocache already loading,
                 // guarantees a load attempt even if the first one was missed.
                 try {
                     Appodeal.cache(MainActivity.this, Appodeal.REWARDED_VIDEO);
+                } catch (Exception ignored) { }
+            }
+        });
+    }
+
+    private String safeEndpoint() {
+        try { return Appodeal.getEndpoint(); } catch (Exception e) { return "?"; }
+    }
+
+    /* TEMPORARY diagnostics: big scrollable dialog so the full SDK error
+       (including nested causes) is readable on the phone screen. */
+    private void showDebugDialog(final String text) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try {
+                    android.widget.TextView tv = new android.widget.TextView(MainActivity.this);
+                    tv.setText(text);
+                    tv.setTextSize(13);
+                    tv.setPadding(48, 32, 48, 32);
+                    android.widget.ScrollView scroll = new android.widget.ScrollView(MainActivity.this);
+                    scroll.addView(tv);
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("Ad debug")
+                            .setView(scroll)
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) { d.dismiss(); }
+                            })
+                            .show();
                 } catch (Exception ignored) { }
             }
         });
