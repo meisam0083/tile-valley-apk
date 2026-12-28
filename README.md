@@ -17,7 +17,7 @@ Appodeal SDK 4.4.0 is integrated for the two formats currently called by the gam
 
 The app key configured in `MainActivity.java` must belong to an Appodeal dashboard app whose Android package/bundle ID is exactly `com.tilevalley.meisam`. If the key was created for the old package, update the package in Appodeal or create a new Appodeal app/key.
 
-The project includes Appodeal core plus selected demand adapters (Amazon, AppLovin, BidMachine, Bigo, Chartboost, DT Exchange, InMobi, Meta, Mintegral, MobileFuse, Moloco, Unity Ads, Vungle and Yandex). AdMob is intentionally not included. Keep the corresponding networks enabled in the Appodeal dashboard and connect any network accounts the dashboard requests. Appodeal recommends at least 2–3 enabled networks.
+The project includes Appodeal core plus 8 demand adapters: AppLovin, Unity Ads, Mintegral, Vungle, InMobi, DT Exchange, BidMachine and Moloco. AdMob (and Meta, Chartboost, Amazon, Bigo, MobileFuse, Yandex) are not included. Keep the corresponding networks enabled in the Appodeal dashboard and connect any network accounts the dashboard requests. Appodeal recommends at least 2–3 enabled networks.
 
 ## Google Play Billing
 

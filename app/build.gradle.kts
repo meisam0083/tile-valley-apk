@@ -60,20 +60,14 @@ dependencies {
     implementation("com.appodeal.ads.sdk:core:4.4.0")
 
     // Appodeal mediation demand adapters
-    implementation("com.appodeal.ads.sdk.adapters:amazon:12.0.0.0")
     implementation("com.appodeal.ads.sdk.adapters:applovin:13.6.3.0")
     implementation("com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0")
-    implementation("com.appodeal.ads.sdk.adapters:bigo_ads:5.9.0.0")
-    implementation("com.appodeal.ads.sdk.adapters:chartboost:9.10.2.0")
     implementation("com.appodeal.ads.sdk.adapters:dt_exchange:8.4.6.0")
     implementation("com.appodeal.ads.sdk.adapters:inmobi:11.3.0.0")
-    implementation("com.appodeal.ads.sdk.adapters:meta:6.21.0.0")
     implementation("com.appodeal.ads.sdk.adapters:mintegral:17.1.61.0")
-    implementation("com.appodeal.ads.sdk.adapters:mobilefuse:1.11.0.0")
     implementation("com.appodeal.ads.sdk.adapters:moloco:4.3.1.0")
     implementation("com.appodeal.ads.sdk.adapters:unity_ads:4.17.0.0")
     implementation("com.appodeal.ads.sdk.adapters:vungle:7.7.4.0")
-    implementation("com.appodeal.ads.sdk.adapters:yandex:7.17.0.0")
 
     implementation("com.android.billingclient:billing:7.1.1")
 }
