@@ -62,6 +62,10 @@ dependencies {
     // Appodeal mediation demand adapters
     // Bidon is a "required" (starred) adapter: without it Appodeal test ads
     // never load ("rewarded not loaded yet") even with setTesting(true).
+    // AdMob adapter is also starred in the Mediation Wizard: test ads need
+    // every starred adapter present, and it requires the APPLICATION_ID
+    // meta-data now declared in AndroidManifest.xml (missing = startup crash).
+    implementation("com.appodeal.ads.sdk.adapters:admob:25.2.0.0")
     implementation("com.appodeal.ads.sdk.adapters:bidon:0.14.0.0")
     implementation("com.appodeal.ads.sdk.adapters:applovin:13.6.3.0")
     implementation("com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0")
