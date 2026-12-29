@@ -52,9 +52,8 @@ public class MainActivity extends Activity {
     // Appodeal application key. Its dashboard app must use bundle ID com.tilevalley.meisam.
     private static final String APPODEAL_APP_KEY = "34186eeba03dde67e8e9d6256725937bf7a2debcd7fc8609";
 
-    /* Appodeal test ads: 100% fill so the rewarded/interstitial flow can be verified.
-       Set to false for the production release. */
-    private static final boolean TEST_ADS_ENABLED = true;
+    /* Test mode false = use SDK/dashboard setting (setTesting not called). */
+    private static final boolean TEST_ADS_ENABLED = false; // false = use SDK/dashboard setting
 
     /* In-app product ids — create these in the same order/prices in Google Play Console
        (Monetize > Products > In-app products): remove_ads (non-consumable),
